@@ -1,0 +1,23 @@
+# Python
+instruction.txt
+
+backend/.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.coverage
+
+# Node
+frontend/node_modules/
+frontend/dist/
+
+# Environment files (examples are committed)
+.env
+**/.env
+!**/.env.example
+
+# Tooling / OS
+.omo/
+*.log
+.DS_Store
+Thumbs.db
