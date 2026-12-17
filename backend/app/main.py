@@ -26,13 +26,13 @@ app = FastAPI(
     ),
 )
 
+
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=list(settings.allowed_origins),
+    allow_origins=["*"],  # Allows all origins
     allow_credentials=False,
-    allow_methods=["GET", "POST", "OPTIONS"],
-    allow_headers=["Content-Type", API_KEY_HEADER],
-    max_age=600,
+    allow_methods=["*"],  # Allows all HTTP methods (GET, POST, etc.)
+    allow_headers=["*"],  # Allows all headers
 )
 
 app.include_router(health.router, prefix="/api")
@@ -42,7 +42,9 @@ app.include_router(evaluate.router, prefix="/api")
 
 
 def _field_path(loc: tuple[Any, ...]) -> str:
-    return ".".join(str(part) for part in loc if part not in ("body", "query", "header"))
+    return ".".join(
+        str(part) for part in loc if part not in ("body", "query", "header")
+    )
 
 
 @app.exception_handler(AppError)
